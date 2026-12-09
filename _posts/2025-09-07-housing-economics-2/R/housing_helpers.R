@@ -66,6 +66,55 @@ q_bin <- function(ratio) {
       labels = Q_LEVELS, right = TRUE)
 }
 
+# ---- Data availability check -------------------------------------------------
+
+# Raw data is too large for git and lives in Google Drive (XSV/PostData/).
+# Call this before reading any data; it stops with instructions if anything is
+# missing.
+#   what = "render":  files needed to knit the post (the cached AHS extract,
+#                     the NHGIS crosswalk and the Wharton survey file)
+#   what = "rebuild": the raw AHS SAS files needed by R/build_ahs_extract.R
+check_data_files <- function(data_path, what = c("render", "rebuild")) {
+  what <- match.arg(what)
+
+  required <- if (what == "render") {
+    c(
+      "ahs_extract.rds",
+      "nhgis_1980_block_shapefile_coverage.xlsx",
+      file.path("Wharton Data", "WHARTON LAND REGULATION DATA_1_24_2008.dta")
+    )
+  } else {
+    c(
+      "AHS_yearly/1985/ahs1985n.sas7bdat",
+      "AHS_yearly/1999/ahs1999n.sas7bdat",
+      "AHS_yearly/2005/ahs2005n.sas7bdat",
+      "AHS_sas_snapshot/ahs2007n.sas7bdat",
+      "AHS_yearly/2013/ahs2013n.sas7bdat"
+    )
+  }
+
+  missing <- required[!file.exists(file.path(data_path, required))]
+  if (length(missing) == 0) return(invisible(TRUE))
+
+  folder_note <- if (!dir.exists(data_path)) {
+    paste0("The data folder does not exist: ", data_path)
+  } else {
+    paste0("These files are missing from ", data_path, ":")
+  }
+
+  stop(
+    "\n", folder_note, "\n",
+    if (dir.exists(data_path)) paste0("  - ", missing, collapse = "\n") else "",
+    "\n\nThe data for this post is stored in Google Drive. Look in the ",
+    "XSV/PostData/ folder of your Google Drive, download its contents into\n  ",
+    data_path, "\nkeeping the subfolder names (e.g. 'Wharton Data/', 'AHS_yearly/'), ",
+    "and then re-run. If you do not have access to that folder, see ",
+    "_posts/2025-09-07-housing-economics-2/data/README.md for the original ",
+    "data sources and how the files are built.",
+    call. = FALSE
+  )
+}
+
 # ---- AHS loader (old design, 1985-2013) -------------------------------------
 
 # File paths and the per-year weight variable (WEIGHT pre-2005, WGT90GEO after).

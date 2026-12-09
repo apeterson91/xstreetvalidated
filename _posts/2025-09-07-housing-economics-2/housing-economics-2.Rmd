@@ -42,6 +42,8 @@ data_path <- here::here("_posts/2025-09-07-housing-economics-2/data")
 source(here::here("_posts/2025-09-07-housing-economics-2/R/housing_helpers.R"))
 # Compact tabbed table/chart panel widget (no xaringanExtra dependency).
 source(here::here("_posts/2025-09-07-housing-economics-2/R/panelset.R"))
+# Stop early, with instructions, if the data folder/files are not available.
+check_data_files(data_path, "render")
 # Mapping data brought from
 # https://www.nhgis.org/1980-block-boundaries
 # Wharton Residential Land use index sourced from

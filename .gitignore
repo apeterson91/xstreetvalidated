@@ -9,5 +9,15 @@ Projects/
 .Ruserdata
 _posts/**/*.rdx
 _posts/.DS_Store
-_posts/**/data/
+# Raw post data is large and lives outside git (see each post's data/README.md).
+# Ignore the contents of data/ (not the folder itself) so small files can be
+# re-included below.
+_posts/**/data/*
+# housing-economics-2: the ~2 MB of data needed to render the post, plus docs.
+!_posts/2025-09-07-housing-economics-2/data/README.md
+!_posts/2025-09-07-housing-economics-2/data/ahs_extract.rds
+!_posts/2025-09-07-housing-economics-2/data/nhgis_1980_block_shapefile_coverage.xlsx
+!_posts/2025-09-07-housing-economics-2/data/Wharton Data/
+_posts/2025-09-07-housing-economics-2/data/Wharton Data/*
+!_posts/2025-09-07-housing-economics-2/data/Wharton Data/WHARTON LAND REGULATION DATA_1_24_2008.dta
 docs/posts/**/data/

@@ -8,6 +8,9 @@ suppressPackageStartupMessages(library(purrr))
 
 source(file.path("R", "housing_helpers.R"))
 
+# Stop early, with instructions, if the raw AHS files are not available.
+check_data_files("data", "rebuild")
+
 ahs <- build_ahs_extract("data")
 
 out <- file.path("data", "ahs_extract.rds")
