@@ -48,6 +48,13 @@ check_data_files(data_path, "render")
 # https://www.nhgis.org/1980-block-boundaries
 # Wharton Residential Land use index sourced from
 # https://real-faculty.wharton.upenn.edu/gyourko/land-use-survey/
+#
+# Papers reviewed in this post (free PDFs from NBER):
+# - Glaeser & Gyourko, "The Economic Implications of Housing Supply"
+#   (NBER Working Paper 23833, 2017): https://www.nber.org/papers/w23833
+# - Glaeser & Gyourko, "America's Housing Supply Problem: The Closing of the
+#   Suburban Frontier?" (NBER Working Paper 33876, 2025):
+#   https://www.nber.org/papers/w33876
 ```
 
 ```{r panelset-assets, results='asis'}
