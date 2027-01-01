@@ -25,6 +25,7 @@ editor_options:
 ```{r libraries, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 library(tidyverse)
+library(gganimate)
 theme_set(theme_bw() +
   theme(
     text = element_text(size = 20),
@@ -32,6 +33,8 @@ theme_set(theme_bw() +
     legend.title = element_blank()
   ))
 here::i_am("_posts/2026-12-22-land-value-tax/land-value-tax.Rmd")
+# Tax incidence animation (fixed supply vs. a normal good).
+source(here::here("_posts/2026-12-22-land-value-tax/R/tax_incidence.R"))
 ```
 
 # Where We Left Off
@@ -66,27 +69,42 @@ knitr::include_graphics("sf-stack.png")
 
 In this plot we saw that much of the cost --- 61% in fact --- of the house was
 attributable to the land under the working model we used. These high land
-values, and the desire to eke out as much producitivity as possible from them,
+values, and the desire to eke out as much productivity as possible from them,
 is one of the main motivating principles of a [land value
 tax](https://en.wikipedia.org/wiki/Land_value_tax). In this post we're going to
 walk through the basics of a land value tax and try to tease apart why it so
-often comes up in discussions amongst urbanists and urban economists as the most
+often comes up in discussions among urbanists and urban economists as the most
 effective tool for encouraging productive land use and also try to make sense of
 some of the more controversial ideas that follow from its implementation.
 
 # What Is a Land Value Tax?
 
-<!--
-- Land value vs. the value of the buildings on it
-- Contrast with the usual property tax, which taxes both
-- Short history: Henry George, Progress and Poverty
--->
+A land value tax is just like any other tax. Where an income tax is drawn on
+some portion of income, a sales tax is drawn on some portion of a sales price, 
+a land value tax is applied to the monetary value assigned to a parcel of land.
+
+While simple enough to state in these terms, it's worth walking through some of
+the underlying details. An easy starting point is to consider property taxes,
+property taxes are very similar to land value taxes except that they tax both
+the land and the building. If a house is worth
+$100,000 and the annual property tax is
+1% then you pay $1000 / year. Note here that when I say the house is "worth" 
+$100,000 I'm considering the whole plot of land, including the constructed
+house on top of it. Just like we saw in the plot above, these two entities can
+be worth very different amounts.
+
 
 # The Economics
+
 
 ## Why Land Is Different
 
 <!-- Supply of land is (nearly) fixed -->
+
+```{r fig-tax-incidence}
+# Interactive: press play or drag the tax rate; switch between land and a normal good.
+tax_incidence_widget()
+```
 
 ## Who Pays?
 
